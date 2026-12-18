@@ -76,6 +76,18 @@ The preview sanitizes generated HTML before rendering it. Continue to treat unkn
 
 GitHub Actions runs `npm run check` for pushes and pull requests targeting `main`. A separate, least-privilege coverage workflow posts a Vitest coverage report on pull requests. Pushes to `main` pass the same checks before deploying to GitHub Pages and include the build date and short commit hash in the footer.
 
+## Analytics and Ads
+
+Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+
+| Key                      | Purpose                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `googleAnalyticsEnabled` | Load the shared Google Analytics script.                                                       |
+| `adsenseEnabled`         | Load Google AdSense.                                                                           |
+| `adsenseClient`          | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
+
+Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Notice](PRIVACY.md) for what these services may collect.
+
 ## Project Policies
 
 - [Contributing Guide](CONTRIBUTING.md)
