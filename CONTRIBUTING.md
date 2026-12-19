@@ -6,7 +6,7 @@ Contributions are welcome through GitHub issues and pull requests. For substanti
 
 Prerequisites:
 
-- Node.js 20 or newer. Run `nvm use` when using nvm.
+- Node.js 24.15.0 or later in the 24.x series to match CI. Run `nvm install` when using nvm.
 - npm, using the committed lockfile.
 
 ```bash

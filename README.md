@@ -13,7 +13,7 @@
 [![Repository size](https://img.shields.io/github/repo-size/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![JavaScript percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdoctorlai.github.io%2Fmarkdown-html-converter%2Flanguage-badge.json)](https://github.com/DoctorLai/markdown-html-converter)
-[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/markdown-html-converter)
@@ -40,7 +40,7 @@ For an alternative with a Markdown API, see this [online Markdown/HTML previewer
 
 ## Local Development
 
-Requires Node.js 20 or newer.
+Use Node.js 24.15.0 or later in the 24.x series to match CI. See `engines.node` in `package.json` for all supported versions.
 
 ```bash
 git clone https://github.com/doctorlai/markdown-html-converter.git
