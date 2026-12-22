@@ -167,6 +167,20 @@ describe("App", () => {
     vi.unstubAllGlobals();
   });
 
+  test("leaves Shift+Tab to the browser so focus can exit the Markdown editor", () => {
+    render(<App />);
+    const [markdownInput] = screen.getAllByRole("textbox");
+    fireEvent.change(markdownInput, { target: { value: "ab" } });
+
+    const notCancelled = fireEvent.keyDown(markdownInput, {
+      key: "Tab",
+      shiftKey: true,
+    });
+
+    expect(notCancelled).toBe(true);
+    expect(markdownInput).toHaveValue("ab");
+  });
+
   test("selects generated HTML when the output receives focus", () => {
     const select = vi
       .spyOn(HTMLTextAreaElement.prototype, "select")

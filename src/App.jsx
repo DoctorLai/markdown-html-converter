@@ -62,7 +62,7 @@ export default function App() {
   };
 
   const handleTab = (e) => {
-    if (e.key === "Tab") {
+    if (e.key === "Tab" && !e.shiftKey) {
       e.preventDefault();
       const textarea = e.target;
       const start = textarea.selectionStart;

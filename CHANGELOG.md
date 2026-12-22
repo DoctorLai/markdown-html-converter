@@ -7,10 +7,17 @@ All notable changes to this project are documented here. This project uses date-
 ### Added
 
 - Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense in production builds. Each can be switched on or off in `site.config.json`, which also sets the AdSense client ID.
+- Canonical URL, and a static heading and summary in `index.html`, whose source previously contained no page text.
 
 ### Changed
 
 - Updated the privacy notice to describe the Google Analytics and AdSense scripts on the deployed site.
+- Rewrote the page description and keywords to describe what the converter does.
+- Replaced the broken DeepWiki badge in the README with a text link.
+
+### Fixed
+
+- Shift+Tab now moves focus out of the Markdown editor instead of inserting spaces, which had trapped keyboard users.
 
 ## [2026.7.17] - 2026-07-17
 
