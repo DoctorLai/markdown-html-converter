@@ -6,15 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A browser-based Markdown to HTML converter built with React and JavaScript."
+      content="Free online Markdown to HTML converter. Write or paste Markdown, copy the sanitized HTML, and preview the result. Conversion runs entirely in your browser."
     />
     <meta
       name="keywords"
-      content="Markdown, HTML, converter, React, JavaScript, web app"
+      content="Markdown to HTML, Markdown converter, online Markdown editor, Markdown preview, HTML preview"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/markdown-html-converter/"
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app loads, and to crawlers and visitors without JavaScript. Keep the heading the same as in App.jsx. -->
+      <div class="app">
+        <main class="app-container">
+          <h1>Markdown → HTML Converter</h1>
+          <p>
+            Write or paste Markdown, convert it to sanitized HTML, and preview
+            the result. Conversion runs entirely in your browser.
+          </p>
+          <noscript>Enable JavaScript to use the converter.</noscript>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

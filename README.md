@@ -16,7 +16,8 @@
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/markdown-html-converter)
+
+[Ask DeepWiki](https://deepwiki.com/DoctorLai/markdown-html-converter)
 
 A browser-based React application that converts Markdown to HTML and displays the generated markup alongside a rendered preview. Conversion stays in the browser.
 
@@ -49,7 +50,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`.
+Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`. To deploy at another URL, update `base` in `vite.config.js` and the canonical URL in `index.html`.
 
 ## Usage
 
