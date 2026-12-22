@@ -29,7 +29,7 @@ A browser-based React application that converts Markdown to HTML and displays th
 - Inspect generated HTML and a rendered preview together.
 - Keep Markdown and generated HTML drafts in browser local storage.
 - Copy either the Markdown source or HTML output with one button.
-- Use Tab indentation inside the Markdown editor.
+- Use Tab indentation inside the Markdown editor, and Shift+Tab to leave it.
 - Persist a namespaced light or dark theme preference.
 - Use the responsive interface on desktop and mobile browsers.
 

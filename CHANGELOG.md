@@ -15,6 +15,10 @@ All notable changes to this project are documented here. This project uses date-
 - Rewrote the page description and keywords to describe what the converter does.
 - Replaced the broken DeepWiki badge in the README with a text link.
 
+### Fixed
+
+- Shift+Tab now moves focus out of the Markdown editor instead of inserting spaces, which had trapped keyboard users.
+
 ## [2026.7.17] - 2026-07-17
 
 ### Added
