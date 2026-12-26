@@ -159,6 +159,7 @@ footer a:hover {
 }
 
 .preview {
+  contain: paint; /* Stops fixed-position content from covering the app */
   border: 1px solid #ccc;
   padding: 1rem;
   margin-top: 1rem;

@@ -1,6 +1,6 @@
 import "./App.css";
 import { useState, useEffect } from "react";
-import { convertMarkdownToHtml } from "./functions";
+import { convertMarkdownToHtml, sanitizeHtml } from "./functions";
 
 const STORAGE_KEYS = {
   darkMode: "markdown-html-converter:dark-mode",
@@ -40,7 +40,9 @@ export default function App() {
   );
   const [htmlOutput, setHtmlOutput] = useState(() => {
     const saved = load(STORAGE_KEYS.html);
-    return saved ?? convertMarkdownToHtml(markdownInput);
+    return saved === null
+      ? convertMarkdownToHtml(markdownInput)
+      : sanitizeHtml(saved);
   });
   const [copiedContent, setCopiedContent] = useState(null);
 

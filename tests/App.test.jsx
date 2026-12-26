@@ -73,6 +73,18 @@ describe("App", () => {
     );
   });
 
+  test("sanitizes a restored output draft", () => {
+    localStorage.setItem(
+      STORAGE_KEYS.html,
+      "<p>Saved</p><style>button { display: none }</style>",
+    );
+    render(<App />);
+
+    expect(screen.getByRole("textbox", { name: "HTML output" })).toHaveValue(
+      "<p>Saved</p>",
+    );
+  });
+
   test("works when browser storage is blocked", () => {
     const blocked = () => {
       throw new DOMException("Access is denied", "SecurityError");

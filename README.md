@@ -31,7 +31,7 @@ A browser-based React application that converts Markdown to HTML and displays th
 
 ## Features
 
-- Convert Markdown to HTML with `marked` and sanitize previews with DOMPurify.
+- Convert Markdown to HTML with `marked` and sanitize it with DOMPurify.
 - Inspect generated HTML and a rendered preview together.
 - Keep Markdown and generated HTML drafts in browser local storage.
 - Copy either the Markdown source or HTML output with one button.
@@ -66,7 +66,7 @@ Open the URL printed by Vite. The configured base path is `/markdown-html-conver
 
 The application restores both editors when you return in the same browser. Use **Clear** to empty the editors and their saved drafts.
 
-The preview sanitizes generated HTML before rendering it. Continue to treat unknown Markdown carefully when copying its generated output elsewhere.
+The generated HTML is sanitized before it is shown or previewed. Continue to treat unknown Markdown carefully when copying its generated output elsewhere.
 
 ## Quality Commands
 
