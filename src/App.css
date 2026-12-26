@@ -1,3 +1,7 @@
+body {
+  margin: 0;
+}
+
 /* Root App Container */
 .app {
   background-color: #ffffff;
@@ -22,8 +26,8 @@
   padding: 1rem 0;
 }
 
-/* Header */
-h1 {
+/* Page title only: headings in the preview keep the browser's default style */
+main > h1 {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 1.5rem;
@@ -93,7 +97,7 @@ button {
   font-size: 1rem;
   line-height: 1.2;
   cursor: pointer;
-  background-color: #007bff;
+  background-color: #0069d9;
   color: white;
   border: none;
   border-radius: 4px;
@@ -137,7 +141,7 @@ footer p {
 }
 
 footer a {
-  color: #007bff;
+  color: #0069d9;
   text-decoration: underline;
   transition: color 0.2s ease;
 }
@@ -155,6 +159,7 @@ footer a:hover {
 }
 
 .preview {
+  contain: paint; /* Stops fixed-position content from covering the app */
   border: 1px solid #ccc;
   padding: 1rem;
   margin-top: 1rem;

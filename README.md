@@ -2,8 +2,15 @@
 
 [![CI](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/ci.yaml)
 [![Coverage](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/coverage.yaml)
-[![Last commit](https://img.shields.io/github/last-commit/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/commits/main)
 [![License](https://img.shields.io/github/license/DoctorLai/markdown-html-converter)](LICENSE)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last commit](https://img.shields.io/github/last-commit/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/commits/main)
 [![Stars](https://img.shields.io/github/stars/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/watchers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/forks)
@@ -13,19 +20,18 @@
 [![Repository size](https://img.shields.io/github/repo-size/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![JavaScript percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdoctorlai.github.io%2Fmarkdown-html-converter%2Flanguage-badge.json)](https://github.com/DoctorLai/markdown-html-converter)
-[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
-[![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</details>
 
 [Ask DeepWiki](https://deepwiki.com/DoctorLai/markdown-html-converter)
 
 A browser-based React application that converts Markdown to HTML and displays the generated markup alongside a rendered preview. Conversion stays in the browser.
 
-![image](https://github.com/user-attachments/assets/c0afac08-cae8-48a1-b040-b2c5b6374b0f)
+![Screenshot of the Markdown to HTML Converter](docs/screenshot.png)
 
 ## Features
 
-- Convert Markdown to HTML with `marked` and sanitize previews with DOMPurify.
+- Convert Markdown to HTML with `marked` and sanitize it with DOMPurify.
 - Inspect generated HTML and a rendered preview together.
 - Keep Markdown and generated HTML drafts in browser local storage.
 - Copy either the Markdown source or HTML output with one button.
@@ -35,7 +41,7 @@ A browser-based React application that converts Markdown to HTML and displays th
 
 ## Live Demo
 
-Use the [live GitHub Pages application](https://doctorlai.github.io/markdown-html-converter/).
+Use the [live GitHub Pages application](https://doctorlai.github.io/markdown-html-converter/). New to Markdown? Read the [tutorial](https://doctorlai.github.io/markdown-html-converter/docs/).
 
 For an alternative with a Markdown API, see this [online Markdown/HTML previewer](https://helloacm.com/markdown/).
 
@@ -50,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`. To deploy at another URL, update `base` in `vite.config.js` and the canonical URL in `index.html`.
+Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`, and the tutorial, [docs/index.html](docs/index.html), is at `/markdown-html-converter/docs/`. To deploy at another URL, update `base` in `vite.config.js` and the site URL in `index.html`, `docs/index.html`, `public/sitemap.xml`, and `tests/Build.test.js`.
 
 ## Usage
 
@@ -60,7 +66,7 @@ Open the URL printed by Vite. The configured base path is `/markdown-html-conver
 
 The application restores both editors when you return in the same browser. Use **Clear** to empty the editors and their saved drafts.
 
-The preview sanitizes generated HTML before rendering it. Continue to treat unknown Markdown carefully when copying its generated output elsewhere.
+The generated HTML is sanitized before it is shown or previewed. Continue to treat unknown Markdown carefully when copying its generated output elsewhere.
 
 ## Quality Commands
 
@@ -79,7 +85,7 @@ GitHub Actions runs `npm run check` for pushes and pull requests targeting `main
 
 ## Analytics and Ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+Production builds add two Google scripts to the `<head>` of every page: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
 
 | Key                      | Purpose                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -87,7 +93,7 @@ Production builds add two Google scripts to the `<head>` of `index.html`: the [s
 | `adsenseEnabled`         | Load Google AdSense.                                                                           |
 | `adsenseClient`          | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
 
-Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Notice](PRIVACY.md) for what these services may collect.
+Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Notice](PRIVACY.md) for what these services may collect and how visitors can opt out. If you turn a service off, update the notice and the tutorial's footer to match.
 
 ## Project Policies
 

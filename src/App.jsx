@@ -1,6 +1,6 @@
 import "./App.css";
 import { useState, useEffect } from "react";
-import { convertMarkdownToHtml } from "./functions";
+import { convertMarkdownToHtml, sanitizeHtml } from "./functions";
 
 const STORAGE_KEYS = {
   darkMode: "markdown-html-converter:dark-mode",
@@ -12,30 +12,50 @@ const DEFAULT_MARKDOWN =
 const buildDate = import.meta.env.VITE_BUILD_DATE;
 const commitHash = import.meta.env.VITE_COMMIT_HASH;
 
+// localStorage throws when the browser blocks it or it is full. The app works
+// without it.
+function load(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+}
+
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.darkMode);
+    const saved = load(STORAGE_KEYS.darkMode);
     return saved === "true";
   });
   const [markdownInput, setMarkdownInput] = useState(
-    () => localStorage.getItem(STORAGE_KEYS.markdown) ?? DEFAULT_MARKDOWN,
+    () => load(STORAGE_KEYS.markdown) ?? DEFAULT_MARKDOWN,
   );
   const [htmlOutput, setHtmlOutput] = useState(() => {
-    const saved = localStorage.getItem(STORAGE_KEYS.html);
-    return saved ?? convertMarkdownToHtml(markdownInput);
+    const saved = load(STORAGE_KEYS.html);
+    return saved === null
+      ? convertMarkdownToHtml(markdownInput)
+      : sanitizeHtml(saved);
   });
   const [copiedContent, setCopiedContent] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.darkMode, darkMode);
+    save(STORAGE_KEYS.darkMode, darkMode);
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.markdown, markdownInput);
+    save(STORAGE_KEYS.markdown, markdownInput);
   }, [markdownInput]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.html, htmlOutput);
+    save(STORAGE_KEYS.html, htmlOutput);
   }, [htmlOutput]);
 
   const convertToHtml = () => {
@@ -196,6 +216,16 @@ export default function App() {
             rel="noopener noreferrer"
           >
             Online Markdown/HTML Previewer with API
+          </a>
+        </p>
+        <p>
+          <a href="./docs/">Tutorial</a> |{" "}
+          <a
+            href="https://github.com/DoctorLai/markdown-html-converter/blob/main/PRIVACY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Notice
           </a>
         </p>
       </footer>

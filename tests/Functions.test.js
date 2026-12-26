@@ -45,6 +45,13 @@ describe("convertMarkdownToHtml", () => {
     expect(html).not.toContain("<script");
   });
 
+  it("removes <style> tags, which would restyle the whole app", () => {
+    const html = convertMarkdownToHtml(
+      "Text\n\n<style>button { display: none }</style>",
+    );
+    expect(html.trim()).toBe("<p>Text</p>");
+  });
+
   it("converts complex markdown with multiple elements", () => {
     const md = `
 # Title
