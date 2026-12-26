@@ -18,6 +18,9 @@ All notable changes to this project are documented here. This project uses date-
 ### Fixed
 
 - Shift+Tab now moves focus out of the Markdown editor instead of inserting spaces, which had trapped keyboard users.
+- The app no longer turns into a blank page when browser storage is blocked, or when the text is too long to store.
+- Removed the white border around the page in dark mode.
+- The preview no longer centers top-level headings, which the generated HTML does not do.
 
 ## [2026.7.17] - 2026-07-17
 

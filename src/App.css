@@ -1,3 +1,7 @@
+body {
+  margin: 0;
+}
+
 /* Root App Container */
 .app {
   background-color: #ffffff;
@@ -22,8 +26,8 @@
   padding: 1rem 0;
 }
 
-/* Header */
-h1 {
+/* Page title only: headings in the preview keep the browser's default style */
+main > h1 {
   text-align: center;
   font-size: 2rem;
   margin-bottom: 1.5rem;

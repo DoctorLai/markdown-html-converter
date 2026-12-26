@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import App from "../src/App";
 
 const STORAGE_KEYS = {
@@ -22,6 +22,10 @@ describe("App", () => {
       configurable: true,
       value: { writeText: vi.fn().mockResolvedValue(undefined) },
     });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   test("renders accessible editors, generated HTML, and local version", () => {
@@ -66,6 +70,24 @@ describe("App", () => {
     ).toHaveValue("# Saved draft");
     expect(screen.getByRole("textbox", { name: "HTML output" })).toHaveValue(
       "<h1>Saved output</h1>",
+    );
+  });
+
+  test("works when browser storage is blocked", () => {
+    const blocked = () => {
+      throw new DOMException("Access is denied", "SecurityError");
+    };
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    render(<App />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Markdown source" }), {
+      target: { value: "**Ready**" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /convert to html/i }));
+
+    expect(screen.getByRole("textbox", { name: "HTML output" })).toHaveValue(
+      "<p><strong>Ready</strong></p>\n",
     );
   });
 
