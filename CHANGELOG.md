@@ -8,6 +8,9 @@ All notable changes to this project are documented here. This project uses date-
 
 - Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense in production builds. Each can be switched on or off in `site.config.json`, which also sets the AdSense client ID.
 - Canonical URL, and a static heading and summary in `index.html`, whose source previously contained no page text.
+- A [tutorial](https://doctorlai.github.io/markdown-html-converter/docs/), published with the app and linked from its footer.
+- A privacy notice link in the app, and Google's advertising cookie notice and opt-out links in `PRIVACY.md`.
+- `sitemap.xml`, listing the app and the tutorial.
 
 ### Changed
 

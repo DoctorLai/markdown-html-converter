@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Markdown to HTML Tutorial: Syntax and Common Fixes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to convert Markdown to HTML, which HTML each Markdown symbol becomes, what the converter removes, and how to fix common formatting problems."
+    />
+    <meta
+      name="keywords"
+      content="Markdown to HTML tutorial, how to convert Markdown to HTML, Markdown syntax, Markdown cheat sheet, Markdown line break, Markdown nested list"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/markdown-html-converter/docs/"
+    />
+    <link rel="stylesheet" href="/src/App.css" />
+    <style>
+      /* The build loads App.css after this, so its footer rule needs outranking. */
+      body > main,
+      body > footer {
+        max-width: 45rem;
+        margin-inline: auto;
+      }
+
+      li,
+      p {
+        line-height: 1.5;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 0.75rem;
+        border: 1px solid #888;
+        border-radius: 4px;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #888;
+        text-align: left;
+      }
+
+      td code {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body class="app">
+    <script>
+      // Match the theme chosen in the app.
+      if (
+        localStorage.getItem("markdown-html-converter:dark-mode") === "true"
+      ) {
+        document.body.classList.add("dark");
+      }
+    </script>
+    <main>
+      <h1>Markdown to HTML tutorial</h1>
+      <p>
+        Markdown is plain text with a few symbols: <code>#</code> starts a
+        heading and <code>**</code> makes text bold. Web pages use HTML. This
+        page shows how to convert Markdown to HTML, what each symbol becomes,
+        and how to fix common problems. <a href="../">Open the converter</a>
+      </p>
+
+      <h2>Convert Markdown to HTML</h2>
+      <ol>
+        <li>
+          Open the <a href="../">converter</a> and type or paste your Markdown
+          into the <strong>Markdown source</strong> box.
+        </li>
+        <li>
+          Select <strong>Convert to HTML →</strong>. The HTML appears in the
+          <strong>HTML output</strong> box, and <strong>Live Preview</strong>
+          shows how it looks.
+        </li>
+        <li>Select <strong>Copy output</strong>.</li>
+      </ol>
+      <p>
+        The HTML does not change while you type, so convert again after each
+        edit.
+      </p>
+      <p>
+        The HTML is the content of a page, without a page title or styles. Paste
+        it between the <code>&lt;body&gt;</code> tags of your own page.
+      </p>
+
+      <h2>Markdown syntax</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Markdown</th>
+            <th>HTML</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code># Heading</code></td>
+            <td><code>&lt;h1&gt;Heading&lt;/h1&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>## Smaller heading</code></td>
+            <td><code>&lt;h2&gt;Smaller heading&lt;/h2&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>**bold**</code></td>
+            <td><code>&lt;strong&gt;bold&lt;/strong&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>*italic*</code></td>
+            <td><code>&lt;em&gt;italic&lt;/em&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>~~deleted~~</code></td>
+            <td><code>&lt;del&gt;deleted&lt;/del&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>`code`</code></td>
+            <td><code>&lt;code&gt;code&lt;/code&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>[text](https://example.com)</code></td>
+            <td>
+              <code>&lt;a href="https://example.com"&gt;text&lt;/a&gt;</code>
+            </td>
+          </tr>
+          <tr>
+            <td><code>![A cat](cat.jpg)</code></td>
+            <td><code>&lt;img src="cat.jpg" alt="A cat"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>- item</code></td>
+            <td><code>&lt;ul&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ul&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>1. item</code></td>
+            <td><code>&lt;ol&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ol&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>&gt; quote</code></td>
+            <td>
+              <code
+                >&lt;blockquote&gt;&lt;p&gt;quote&lt;/p&gt;&lt;/blockquote&gt;</code
+              >
+            </td>
+          </tr>
+          <tr>
+            <td><code>---</code></td>
+            <td><code>&lt;hr&gt;</code></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Other text becomes a paragraph, so <code>**bold**</code> on its own line
+        becomes
+        <code>&lt;p&gt;&lt;strong&gt;bold&lt;/strong&gt;&lt;/p&gt;</code>.
+        Footnotes, math, and emoji codes such as <code>:smile:</code> work on
+        GitHub but not here.
+      </p>
+
+      <h2>Tables and code blocks</h2>
+      <p>
+        Separate table columns with <code>|</code> and put a row of dashes under
+        the header. A colon after the dashes aligns the column to the right, and
+        one on each side centers it.
+      </p>
+      <pre><code>| Fruit | Price |
+| ----- | ----: |
+| Apple |  1.20 |
+| Pear  |  0.90 |</code></pre>
+      <p>The table has no borders unless your page adds them with CSS.</p>
+      <p>
+        For a code block, put three backticks on the lines before and after your
+        code. You can name the language after the first three.
+      </p>
+      <pre><code>```js
+let total = 1 + 2;
+```</code></pre>
+      <p>
+        The HTML names the language in a class,
+        <code>&lt;code class="language-js"&gt;</code>, but does not color the
+        code. To do that, add a highlighter such as Prism or highlight.js to
+        your page.
+      </p>
+
+      <h2>HTML in your Markdown</h2>
+      <p>
+        You can use HTML for things Markdown has no symbol for, such as
+        <code>&lt;sup&gt;</code> and <code>&lt;details&gt;</code>. For safety,
+        the converter removes:
+      </p>
+      <ul>
+        <li>
+          <code>&lt;script&gt;</code> tags, <code>javascript:</code> links, and
+          event attributes such as <code>onclick</code>
+        </li>
+        <li>
+          <code>&lt;iframe&gt;</code> tags, which YouTube and map embeds use.
+          Add these to your page after you paste the HTML.
+        </li>
+        <li>
+          <code>&lt;style&gt;</code> tags, comments, and the
+          <code>target</code> attribute of links
+        </li>
+      </ul>
+
+      <h2>Fix common problems</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Two lines join into one</td>
+            <td>
+              End the first line with two spaces or a backslash. For a new
+              paragraph, leave an empty line.
+            </td>
+          </tr>
+          <tr>
+            <td><code>#Heading</code> or <code>-item</code> does not change</td>
+            <td>
+              Put a space after the symbol: <code># Heading</code>,
+              <code>- item</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>A list inside another list is not nested</td>
+            <td>
+              Line it up with the text above: indent by two spaces under
+              <code>- item</code> and three under <code>1. item</code>. The
+              <kbd>Tab</kbd> key adds two.
+            </td>
+          </tr>
+          <tr>
+            <td>Text turns into a code block</td>
+            <td>
+              Remove the spaces before it. Four or more make a code block.
+            </td>
+          </tr>
+          <tr>
+            <td>The stars in <code>2 *3* 4</code> disappear</td>
+            <td>Put a backslash before each one: <code>2 \*3\* 4</code>.</td>
+          </tr>
+          <tr>
+            <td>
+              <code>&lt;string&gt;</code> disappears from
+              <code>Array&lt;string&gt;</code>
+            </td>
+            <td>
+              Put backticks around it: <code>`Array&lt;string&gt;`</code>.
+            </td>
+          </tr>
+          <tr>
+            <td>Markdown inside a <code>&lt;div&gt;</code> is not converted</td>
+            <td>
+              Leave an empty line after the opening tag and before the closing
+              tag.
+            </td>
+          </tr>
+          <tr>
+            <td>A link to a heading does not work</td>
+            <td>
+              Headings have no <code>id</code>. Write the heading as
+              <code>&lt;h2 id="setup"&gt;Setup&lt;/h2&gt;</code>, then link to
+              it with <code>[Setup](#setup)</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Your text is not uploaded</h2>
+      <p>
+        The converter runs in your browser and never sends your Markdown or HTML
+        to a server. It remembers your text and theme in this browser for your
+        next visit. Select <strong>Clear</strong> to remove the text.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/DoctorLai/markdown-html-converter/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run or change the converter yourself, read the
+        <a href="https://github.com/DoctorLai/markdown-html-converter#readme"
+          >README</a
+        >.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        may use cookies.
+        <a
+          href="https://github.com/DoctorLai/markdown-html-converter/blob/main/PRIVACY.md"
+          >Privacy Notice</a
+        >
+        ·
+        <a href="https://adssettings.google.com/"
+          >Opt out of personalized ads</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

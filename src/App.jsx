@@ -216,6 +216,16 @@ export default function App() {
             Online Markdown/HTML Previewer with API
           </a>
         </p>
+        <p>
+          <a href="./docs/">Tutorial</a> |{" "}
+          <a
+            href="https://github.com/DoctorLai/markdown-html-converter/blob/main/PRIVACY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy Notice
+          </a>
+        </p>
       </footer>
     </div>
   );

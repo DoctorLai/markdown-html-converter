@@ -35,7 +35,7 @@ A browser-based React application that converts Markdown to HTML and displays th
 
 ## Live Demo
 
-Use the [live GitHub Pages application](https://doctorlai.github.io/markdown-html-converter/).
+Use the [live GitHub Pages application](https://doctorlai.github.io/markdown-html-converter/). New to Markdown? Read the [tutorial](https://doctorlai.github.io/markdown-html-converter/docs/).
 
 For an alternative with a Markdown API, see this [online Markdown/HTML previewer](https://helloacm.com/markdown/).
 
@@ -50,7 +50,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`. To deploy at another URL, update `base` in `vite.config.js` and the canonical URL in `index.html`.
+Open the URL printed by Vite. The configured base path is `/markdown-html-converter/`, and the tutorial, [docs/index.html](docs/index.html), is at `/markdown-html-converter/docs/`. To deploy at another URL, update `base` in `vite.config.js` and the site URL in `index.html`, `docs/index.html`, `public/sitemap.xml`, and `tests/Build.test.js`.
 
 ## Usage
 
@@ -79,7 +79,7 @@ GitHub Actions runs `npm run check` for pushes and pull requests targeting `main
 
 ## Analytics and Ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+Production builds add two Google scripts to the `<head>` of every page: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
 
 | Key                      | Purpose                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -87,7 +87,7 @@ Production builds add two Google scripts to the `<head>` of `index.html`: the [s
 | `adsenseEnabled`         | Load Google AdSense.                                                                           |
 | `adsenseClient`          | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
 
-Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Notice](PRIVACY.md) for what these services may collect.
+Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment from `main`. See the [Privacy Notice](PRIVACY.md) for what these services may collect and how visitors can opt out. If you turn a service off, update the notice and the tutorial's footer to match.
 
 ## Project Policies
 
