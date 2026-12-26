@@ -2,8 +2,15 @@
 
 [![CI](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/ci.yaml)
 [![Coverage](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/markdown-html-converter/actions/workflows/coverage.yaml)
-[![Last commit](https://img.shields.io/github/last-commit/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/commits/main)
 [![License](https://img.shields.io/github/license/DoctorLai/markdown-html-converter)](LICENSE)
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
+[![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last commit](https://img.shields.io/github/last-commit/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/commits/main)
 [![Stars](https://img.shields.io/github/stars/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/watchers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter/forks)
@@ -13,15 +20,14 @@
 [![Repository size](https://img.shields.io/github/repo-size/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/markdown-html-converter)](https://github.com/DoctorLai/markdown-html-converter)
 [![JavaScript percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdoctorlai.github.io%2Fmarkdown-html-converter%2Flanguage-badge.json)](https://github.com/DoctorLai/markdown-html-converter)
-[![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)](.nvmrc)
-[![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e?logo=prettier&logoColor=black)](https://prettier.io/)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</details>
 
 [Ask DeepWiki](https://deepwiki.com/DoctorLai/markdown-html-converter)
 
 A browser-based React application that converts Markdown to HTML and displays the generated markup alongside a rendered preview. Conversion stays in the browser.
 
-![image](https://github.com/user-attachments/assets/c0afac08-cae8-48a1-b040-b2c5b6374b0f)
+![Screenshot of the Markdown to HTML Converter](docs/screenshot.png)
 
 ## Features
 
