@@ -14,7 +14,7 @@ All notable changes to this project are documented here. This project uses date-
 
 ### Changed
 
-- Updated the privacy notice to describe the Google Analytics and AdSense scripts on the deployed site.
+- Updated the privacy notice to describe the Google Analytics and AdSense scripts on the deployed site, and the images that the preview loads from other sites.
 - Rewrote the page description and keywords to describe what the converter does.
 - Replaced the broken DeepWiki badge in the README with a text link.
 - Folded the README badges for repository activity and languages, and replaced the outdated screenshot.
