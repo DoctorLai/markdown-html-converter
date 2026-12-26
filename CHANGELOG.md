@@ -26,6 +26,7 @@ All notable changes to this project are documented here. This project uses date-
 - Markdown with a `<style>` tag or fixed-position content can no longer restyle or cover the app, which a saved draft repeated on every visit. `<style>` tags are now always removed from the generated HTML.
 - Removed the white border around the page in dark mode.
 - The preview no longer centers top-level headings, which the generated HTML does not do.
+- Darkened the blue of the buttons and footer links, which was too light to read easily (WCAG AA contrast).
 
 ## [2026.7.17] - 2026-07-17
 
